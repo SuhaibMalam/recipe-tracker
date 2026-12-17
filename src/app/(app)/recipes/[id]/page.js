@@ -4,6 +4,7 @@ import { requireUser } from "@/lib/session";
 import { getRecipe } from "@/lib/recipes";
 import { formatAmount, formatNumber } from "@/lib/format";
 import { buttonClasses } from "@/components/ui/Button";
+import RecipeCover from "@/components/recipes/RecipeCover";
 import DeleteRecipeButton from "@/components/recipes/DeleteRecipeButton";
 import LogRecipeForm from "@/components/log/LogRecipeForm";
 import { getUserToday } from "@/lib/timezone";
@@ -40,33 +41,32 @@ export default async function RecipePage({ params }) {
         ← Recipes
       </Link>
 
-      <header className="mt-3 flex flex-wrap items-start justify-between gap-4">
-        <div className="max-w-2xl">
-          <h1 className="text-4xl font-semibold leading-tight">{recipe.title}</h1>
+      <header className="card mt-4 grid overflow-hidden md:grid-cols-2">
+        <RecipeCover recipe={recipe} className="aspect-[16/9] md:order-last md:aspect-auto" />
+        <div className="flex flex-col p-6 sm:p-8 md:min-h-80">
+          <h1 className="text-4xl leading-[1.1] font-semibold sm:text-5xl">{recipe.title}</h1>
           {recipe.description && (
-            <p className="mt-3 text-lg text-ink-muted">{recipe.description}</p>
+            <p className="mt-4 text-lg text-ink-muted">{recipe.description}</p>
           )}
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Link href={`/recipes/${recipe.id}/edit`} className={buttonClasses("secondary")}>
-            Edit
-          </Link>
-          <DeleteRecipeButton id={recipe.id} />
+          <div className="mt-auto flex flex-wrap items-center gap-2 pt-8">
+            <Link href={`/recipes/${recipe.id}/edit`} className={buttonClasses("secondary")}>
+              Edit
+            </Link>
+            <DeleteRecipeButton id={recipe.id} />
+          </div>
         </div>
       </header>
 
       <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-y border-line py-5">
         <div className="flex flex-col-reverse">
-          <dt className="text-xs font-medium uppercase tracking-wider text-ink-muted">Serves</dt>
-          <dd className="font-serif text-2xl">{recipe.servings}</dd>
+          <dt className="text-sm text-ink-muted">Serves</dt>
+          <dd className="font-serif text-3xl font-semibold">{recipe.servings}</dd>
         </div>
         {hasNutrition &&
           nutrition.map(([label, value, unit]) => (
             <div key={label} className="flex flex-col-reverse">
-              <dt className="text-xs font-medium uppercase tracking-wider text-ink-muted">
-                {label} <span className="normal-case tracking-normal">/ serving</span>
-              </dt>
-              <dd className="font-serif text-2xl">
+              <dt className="text-sm text-ink-muted">{label} per serving</dt>
+              <dd className="font-serif text-3xl font-semibold">
                 {value === null ? "—" : formatNumber(value)}
                 {value !== null && <span className="ml-0.5 text-base text-ink-muted">{unit}</span>}
               </dd>
@@ -74,29 +74,13 @@ export default async function RecipePage({ params }) {
           ))}
       </dl>
 
-      <div className="mt-10 grid gap-10 md:grid-cols-[18rem_1fr]">
-        <div className="flex flex-col gap-6">
-          {recipe.calories !== null ? (
-            <LogRecipeForm recipeId={recipe.id} today={today} />
-          ) : (
-            <p className="card p-5 text-sm text-ink-muted">
-              Add calories to this recipe to log it.{" "}
-              <Link
-                href={`/recipes/${recipe.id}/edit`}
-                className="font-medium text-terracotta-deep underline underline-offset-2"
-              >
-                Edit nutrition
-              </Link>
-            </p>
-          )}
+      <div className="mt-10 grid gap-10 md:grid-cols-[20rem_1fr]">
+        <div>
           <section aria-labelledby="ingredients-heading" className="card h-fit p-6">
-            <h2
-              id="ingredients-heading"
-              className="font-sans text-xs font-medium uppercase tracking-[0.18em] text-terracotta-deep"
-            >
+            <h2 id="ingredients-heading" className="text-2xl font-semibold">
               Ingredients
             </h2>
-            <ul className="mt-4 divide-y divide-line text-sm">
+            <ul className="mt-4 divide-y divide-line">
               {recipe.recipeIngredients.map((ri) => (
                 <li key={ri.id} className="flex gap-3 py-2.5">
                   <span className="w-20 shrink-0 font-medium tabular-nums">
@@ -113,7 +97,7 @@ export default async function RecipePage({ params }) {
           <h2 id="method-heading" className="text-2xl font-semibold">
             Method
           </h2>
-          <ol className="mt-5 space-y-5">
+          <ol className="mt-5 max-w-prose space-y-6">
             {steps.map((step, i) => (
               <li key={i} className="flex gap-4">
                 <span
@@ -122,10 +106,25 @@ export default async function RecipePage({ params }) {
                 >
                   {i + 1}
                 </span>
-                <p className="leading-relaxed">{step}</p>
+                <p className="text-lg leading-relaxed">{step}</p>
               </li>
             ))}
           </ol>
+          <div className="mt-12 max-w-md">
+            {recipe.calories !== null ? (
+              <LogRecipeForm recipeId={recipe.id} today={today} />
+            ) : (
+              <p className="card p-5 text-sm text-ink-muted">
+                Add calories to this recipe to log it.{" "}
+                <Link
+                  href={`/recipes/${recipe.id}/edit`}
+                  className="font-medium text-terracotta-deep underline underline-offset-2"
+                >
+                  Edit nutrition
+                </Link>
+              </p>
+            )}
+          </div>
         </section>
       </div>
     </article>

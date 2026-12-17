@@ -9,7 +9,7 @@ export default function NewRecipePage() {
       <Link href="/recipes" className="text-sm text-ink-muted hover:text-ink">
         ← Recipes
       </Link>
-      <h1 className="mt-3 mb-8 text-3xl font-semibold">New recipe</h1>
+      <h1 className="mt-3 mb-8 text-4xl font-semibold sm:text-5xl">New recipe</h1>
       <RecipeForm />
     </>
   );

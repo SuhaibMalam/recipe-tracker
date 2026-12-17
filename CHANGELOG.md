@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased: 2026-12-18 (redesign)
+
+### Added
+
+- Every recipe has a cover drawn from its title and ingredients, shown on the overview, recipe list and recipe page.
+- The overview and food log show how each day's calories split between protein, carbs and fat.
+- **Try the demo** on the sign-in page.
+
+### Changed
+
+- New landing page opening, sign-in, sign-up and password reset pages.
+- The recipe page puts ingredients and method first, then the "Ate this?" form.
+- Form fields use 16px text, so iPhones no longer zoom in when one is focused.
+- `GET /api/recipes` also returns each recipe's ingredient names.
+- New screenshots and link-preview image.
+
 ## Unreleased: 2026-12-17 (real visitors)
 
 ### Added

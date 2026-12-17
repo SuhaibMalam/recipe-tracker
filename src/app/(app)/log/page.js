@@ -4,6 +4,7 @@ import { dailyTotals, listLogs } from "@/lib/logs";
 import { getUserToday } from "@/lib/timezone";
 import { addDays, dateToDay, formatDay } from "@/lib/day";
 import { formatNumber } from "@/lib/format";
+import MacroSplit from "@/components/ui/MacroSplit";
 import EmptyState from "@/components/ui/EmptyState";
 import ManualLogForm from "@/components/log/ManualLogForm";
 import DeleteLogButton from "@/components/log/DeleteLogButton";
@@ -15,8 +16,8 @@ const HISTORY_DAYS = 14;
 function MacroLine({ totals, className = "" }) {
   return (
     <span className={`tabular-nums ${className}`}>
-      P {formatNumber(totals.protein)}g · C {formatNumber(totals.carbs)}g · F{" "}
-      {formatNumber(totals.fat)}g
+      {formatNumber(totals.protein)}g protein, {formatNumber(totals.carbs)}g carbs,{" "}
+      {formatNumber(totals.fat)}g fat
     </span>
   );
 }
@@ -33,7 +34,7 @@ export default async function LogPage() {
 
   return (
     <>
-      <h1 className="text-3xl font-semibold">Food log</h1>
+      <h1 className="text-4xl sm:text-5xl font-semibold">Food log</h1>
       <p className="mt-2 text-ink-muted">The last two weeks of what you&apos;ve eaten.</p>
 
       <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1fr_20rem]">
@@ -54,18 +55,18 @@ export default async function LogPage() {
               const totals = totalsByDay.get(day);
               return (
                 <section key={day} aria-labelledby={`day-${day}`} className="card overflow-hidden">
-                  <header className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line bg-cream-dark/40 px-5 py-3">
-                    <h2 id={`day-${day}`} className="text-lg font-semibold">
+                  <header className="flex flex-wrap items-baseline justify-between gap-2 px-5 pt-4 pb-1">
+                    <h2 id={`day-${day}`} className="text-2xl font-semibold">
                       {formatDay(day, today)}
                     </h2>
-                    <p className="text-sm text-ink-muted">
-                      <span className="font-semibold text-ink">
-                        {formatNumber(totals.calories)} kcal
+                    <p className="font-serif text-2xl font-semibold">
+                      {formatNumber(totals.calories)}
+                      <span className="ml-1 font-sans text-sm font-normal text-ink-muted">
+                        kcal
                       </span>
-                      <span aria-hidden="true"> · </span>
-                      <MacroLine totals={totals} />
                     </p>
                   </header>
+                  <MacroSplit totals={totals} className="border-b border-line px-5 py-4" />
                   <ul className="divide-y divide-line">
                     {entries.map((log) => (
                       <li key={log.id} className="group flex items-center gap-3 px-5 py-3">

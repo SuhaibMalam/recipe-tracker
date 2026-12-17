@@ -16,7 +16,7 @@ export default async function EditRecipePage({ params }) {
       <Link href={`/recipes/${recipe.id}`} className="text-sm text-ink-muted hover:text-ink">
         ← {recipe.title}
       </Link>
-      <h1 className="mt-3 mb-8 text-3xl font-semibold">Edit recipe</h1>
+      <h1 className="mt-3 mb-8 text-4xl font-semibold sm:text-5xl">Edit recipe</h1>
       <RecipeForm recipe={recipe} />
     </>
   );

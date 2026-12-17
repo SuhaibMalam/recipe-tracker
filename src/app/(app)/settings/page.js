@@ -28,7 +28,7 @@ export default async function SettingsPage() {
 
   return (
     <>
-      <h1 className="text-3xl font-semibold">Settings</h1>
+      <h1 className="text-4xl sm:text-5xl font-semibold">Settings</h1>
       <p className="mt-2 text-ink-muted">Signed in as {user.email}.</p>
 
       {isDemoUser(user) ? (

@@ -55,7 +55,7 @@ function LoginForm() {
 
   return (
     <>
-      <h1 className="text-3xl font-semibold text-ink">Sign in</h1>
+      <h1 className="text-4xl font-semibold text-ink">Sign in</h1>
       <p className="mt-2 text-sm text-ink-muted">Pick up where you left off in the kitchen.</p>
 
       <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-5">
@@ -86,7 +86,7 @@ function LoginForm() {
           Forgot password?
         </Link>
 
-        <Button type="submit" disabled={loading} className="mt-1 w-full">
+        <Button type="submit" disabled={loading} className="mt-1 w-full py-3 text-base">
           {loading ? "Signing in…" : "Sign in"}
         </Button>
       </form>
