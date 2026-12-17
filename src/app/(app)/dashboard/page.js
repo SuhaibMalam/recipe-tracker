@@ -25,10 +25,10 @@ function RecipeShelf({ title, items, empty, meta }) {
       ) : (
         <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4">
           {items.map((r) => (
-            <li key={r.id}>
+            <li key={r.id} className="min-w-0">
               <Link href={`/recipes/${r.id}`} className="group block">
                 <RecipeCover recipe={r} className="aspect-video rounded-xl" />
-                <span className="mt-3 block leading-snug font-medium group-hover:text-terracotta-dark group-hover:underline">
+                <span className="mt-3 block leading-snug font-medium wrap-break-word hyphens-auto group-hover:text-terracotta-dark group-hover:underline">
                   {r.title}
                 </span>
                 <span className="text-sm text-ink-muted">{meta(r)}</span>
@@ -95,7 +95,11 @@ export default async function DashboardPage() {
       ) : (
         <div className="mt-8 grid gap-12">
           <div className="grid gap-6 lg:grid-cols-[22rem_1fr]">
-            <TodaySummary totals={byDay.get(today) ?? ZERO} goal={calorieGoal} />
+            <TodaySummary
+              totals={byDay.get(today) ?? ZERO}
+              hasLogs={byDay.has(today)}
+              goal={calorieGoal}
+            />
             <CalorieChart days={days} goal={calorieGoal} today={today} />
           </div>
           <RecipeShelf

@@ -13,7 +13,7 @@ export default function RecipeCard({ recipe }) {
       >
         <RecipeCover recipe={recipe} className="aspect-[16/9]" />
         <div className="flex flex-1 flex-col p-5">
-          <h2 className="text-xl font-semibold leading-snug text-ink group-hover:text-terracotta-dark">
+          <h2 className="text-xl font-semibold leading-snug wrap-break-word hyphens-auto text-ink group-hover:text-terracotta-dark">
             {recipe.title}
           </h2>
           {recipe.description && (

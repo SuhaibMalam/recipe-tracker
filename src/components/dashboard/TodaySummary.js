@@ -3,7 +3,7 @@ import { formatNumber } from "@/lib/format";
 import MacroSplit from "@/components/ui/MacroSplit";
 import GoalForm from "@/components/dashboard/GoalForm";
 
-export default function TodaySummary({ totals, goal }) {
+export default function TodaySummary({ totals, hasLogs, goal }) {
   const { calories } = totals;
   const over = goal ? calories - goal : 0;
   const fill = goal ? Math.min(calories / goal, 1) : 0;
@@ -45,7 +45,7 @@ export default function TodaySummary({ totals, goal }) {
       ) : null}
 
       <div className="mt-6 border-t border-line pt-5">
-        {calories > 0 ? (
+        {hasLogs ? (
           <>
             <h3 className="mb-3 font-sans text-sm font-medium">Where the calories came from</h3>
             <MacroSplit totals={totals} />

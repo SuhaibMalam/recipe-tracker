@@ -71,7 +71,7 @@ export default function ManualLogForm({ today }) {
         error={errors.name}
         placeholder="Flat white"
       />
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-[1fr_1.4fr] gap-3">
         <Field
           label="Calories"
           name="calories"

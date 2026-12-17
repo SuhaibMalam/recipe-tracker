@@ -85,7 +85,7 @@ export default async function Home() {
   return (
     <div className="flex min-h-screen flex-col">
       <main className="flex-1">
-        <div className="bg-yolk">
+        <div className="focus-ink bg-yolk">
           <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
             <span className="font-serif text-xl font-semibold tracking-tight">{SITE_NAME}</span>
             <Link href="/login" className={buttonClasses("outline")}>
@@ -181,7 +181,7 @@ export default async function Home() {
 
         <section aria-labelledby="start-heading" className="text-cream">
           <Band
-            field="bg-ink"
+            field="focus-cream bg-ink"
             shapes={[
               [
                 "grain",
@@ -212,7 +212,7 @@ export default async function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-cream/20 bg-ink text-cream">
+      <footer className="border-t border-cream/20 focus-cream bg-ink text-cream">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-8 text-sm text-cream/85 sm:px-6">
           <p>
             Built by{" "}

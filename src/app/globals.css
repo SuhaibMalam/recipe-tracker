@@ -41,6 +41,14 @@
   box-shadow: var(--shadow-warm);
 }
 
+/* Put on a colour field: the terracotta focus ring is too faint there. */
+@utility focus-ink {
+  --focus-ring: var(--color-ink);
+}
+@utility focus-cream {
+  --focus-ring: var(--color-cream);
+}
+
 /* In @layer base so utilities (e.g. font-sans on a heading) can override them;
    unlayered CSS would beat every Tailwind utility. */
 @layer base {
@@ -62,7 +70,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-terracotta-deep);
+    outline: 2px solid var(--focus-ring, var(--color-terracotta-deep));
     outline-offset: 2px;
   }
 }

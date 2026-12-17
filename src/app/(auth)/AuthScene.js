@@ -32,7 +32,7 @@ export default function AuthScene({ showDemo, children }) {
 
   return (
     <div
-      className={`relative isolate flex min-h-screen flex-col overflow-hidden ${joining ? "bg-sage" : "bg-yolk"}`}
+      className={`focus-ink relative isolate flex min-h-screen flex-col overflow-hidden ${joining ? "bg-sage" : "bg-yolk"}`}
     >
       {SCENES[joining ? "joining" : "kitchen"].map(([name, position]) => (
         <Shape key={name} name={name} className={`absolute -z-10 ${position}`} />
@@ -73,12 +73,12 @@ export default function AuthScene({ showDemo, children }) {
             <form
               method="post"
               action="/api/demo"
-              className="mt-4 flex items-center justify-between gap-4 rounded-2xl bg-ink px-6 py-4 text-cream sm:px-10"
+              className="mt-4 flex items-center justify-between gap-4 focus-cream rounded-2xl bg-ink px-6 py-4 text-cream sm:px-10"
             >
               <p className="text-sm">Just looking around?</p>
               <button
                 type="submit"
-                className="rounded-lg bg-cream px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-cream-dark focus-visible:outline-cream"
+                className="rounded-lg bg-cream px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-cream-dark"
               >
                 Try the demo
               </button>

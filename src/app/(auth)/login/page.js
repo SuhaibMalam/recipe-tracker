@@ -22,7 +22,12 @@ function LoginForm() {
   const searchParams = useSearchParams();
   const next = safeRedirectPath(searchParams.get("next"));
   const [form, setForm] = useState({ email: "", password: "" });
-  const [error, setError] = useState("");
+  // /api/demo sends visitors back here when the demo account can't be opened.
+  const [error, setError] = useState(
+    searchParams.get("demo") === "unavailable"
+      ? "The demo isn't available right now. You can still create an account."
+      : "",
+  );
   const [loading, setLoading] = useState(false);
 
   function handleChange(e) {

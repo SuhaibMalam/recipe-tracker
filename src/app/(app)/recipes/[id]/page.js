@@ -43,8 +43,10 @@ export default async function RecipePage({ params }) {
 
       <header className="card mt-4 grid overflow-hidden md:grid-cols-2">
         <RecipeCover recipe={recipe} className="aspect-[16/9] md:order-last md:aspect-auto" />
-        <div className="flex flex-col p-6 sm:p-8 md:min-h-80">
-          <h1 className="text-4xl leading-[1.1] font-semibold sm:text-5xl">{recipe.title}</h1>
+        <div className="flex min-w-0 flex-col p-6 sm:p-8 md:min-h-80">
+          <h1 className="text-4xl leading-[1.1] font-semibold wrap-break-word hyphens-auto sm:text-5xl md:text-4xl lg:text-5xl">
+            {recipe.title}
+          </h1>
           {recipe.description && (
             <p className="mt-4 text-lg text-ink-muted">{recipe.description}</p>
           )}

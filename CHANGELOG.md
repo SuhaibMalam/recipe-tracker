@@ -15,6 +15,8 @@
 - Form fields use 16px text, so iPhones no longer zoom in when one is focused.
 - `GET /api/recipes` also returns each recipe's ingredient names.
 - New screenshots and link-preview image.
+- Calories logged without macros are named as such, instead of being left out of the split.
+- The sign-in page says so when the demo can't be opened.
 
 ## Unreleased: 2026-12-17 (real visitors)
 
