@@ -42,11 +42,16 @@ jobs:
 
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
 
       - run: npm ci
       - run: npx prisma generate
+
+      # Report only: remaining findings need major upgrades of build tools.
+      - name: Dependency audit
+        run: npm audit --omit=dev
+        continue-on-error: true
 
       - name: Formatting
         run: npm run format:check
