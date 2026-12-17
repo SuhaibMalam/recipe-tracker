@@ -30,7 +30,7 @@ export default async function RecipesPage({ searchParams }) {
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold">Recipes</h1>
+          <h1 className="text-4xl sm:text-5xl font-semibold">Recipes</h1>
           <p className="mt-2 text-ink-muted" aria-live="polite">
             {summary}
           </p>
@@ -65,7 +65,7 @@ export default async function RecipesPage({ searchParams }) {
 
       <div className="mt-8">
         {recipes.length ? (
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {recipes.map((recipe) => (
               <RecipeCard key={recipe.id} recipe={recipe} />
             ))}

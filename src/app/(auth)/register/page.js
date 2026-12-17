@@ -67,7 +67,7 @@ export default function RegisterPage() {
 
   return (
     <>
-      <h1 className="text-3xl font-semibold text-ink">Start your recipe box</h1>
+      <h1 className="text-4xl font-semibold text-ink">Start your recipe box</h1>
       <p className="mt-2 text-sm text-ink-muted">Save what you cook and see what it adds up to.</p>
 
       <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-5">
@@ -102,7 +102,7 @@ export default function RegisterPage() {
           hint="At least 8 characters."
         />
 
-        <Button type="submit" disabled={loading} className="mt-1 w-full">
+        <Button type="submit" disabled={loading} className="mt-1 w-full py-3 text-base">
           {loading ? "Creating account…" : "Create account"}
         </Button>
       </form>

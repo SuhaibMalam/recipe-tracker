@@ -2,7 +2,7 @@
 
 Current state of the codebase for whoever picks it up next. The README covers architecture and design decisions; this file tracks status and what's next.
 
-_Last updated: 2026-12-17_
+_Last updated: 2026-12-18_
 
 The app is live at https://recipe-tracker-suhaib.vercel.app. Sign-in only works on that address, so other Vercel addresses must redirect to it (`next.config.mjs`). The nightly demo reset runs from GitHub Actions once the `DEMO_EMAIL` and `DEMO_PASSWORD` secrets exist.
 
@@ -22,7 +22,7 @@ The sections below the status table are a history of earlier work.
 | Phase                                           | State                                |
 | ----------------------------------------------- | ------------------------------------ |
 | 0 — Fix broken build, migration drift, deps     | Done                                 |
-| 0.5 — "Warm Kitchen" design system              | Done                                 |
+| 0.5 — "Warm Kitchen" design system              | Done; redesigned 2026-12-18          |
 | 1 — Recipe CRUD                                 | Done                                 |
 | 2 — Nutrition logging                           | Done                                 |
 | 3 — Dashboard analytics                         | Done                                 |

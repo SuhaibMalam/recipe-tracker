@@ -1,8 +1,10 @@
+import Link from "next/link";
 import { formatNumber } from "@/lib/format";
+import MacroSplit from "@/components/ui/MacroSplit";
 import GoalForm from "@/components/dashboard/GoalForm";
 
-export default function TodaySummary({ totals, goal }) {
-  const { calories, protein, carbs, fat } = totals;
+export default function TodaySummary({ totals, hasLogs, goal }) {
+  const { calories } = totals;
   const over = goal ? calories - goal : 0;
   const fill = goal ? Math.min(calories / goal, 1) : 0;
 
@@ -13,7 +15,7 @@ export default function TodaySummary({ totals, goal }) {
       </h2>
 
       <p className="mt-3 flex items-baseline gap-2">
-        <span className="font-sans text-5xl font-semibold tracking-tight">
+        <span className="font-serif text-6xl font-semibold tracking-tight">
           {formatNumber(calories)}
         </span>
         <span className="text-ink-muted">kcal</span>
@@ -42,21 +44,25 @@ export default function TodaySummary({ totals, goal }) {
         </div>
       ) : null}
 
-      <dl className="mt-5 grid grid-cols-3 gap-3 border-t border-line pt-4">
-        {[
-          ["Protein", protein],
-          ["Carbs", carbs],
-          ["Fat", fat],
-        ].map(([label, value]) => (
-          <div key={label} className="flex flex-col-reverse">
-            <dt className="text-xs text-ink-muted">{label}</dt>
-            <dd className="text-xl font-semibold">
-              {formatNumber(value)}
-              <span className="ml-0.5 text-sm font-normal text-ink-muted">g</span>
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <div className="mt-6 border-t border-line pt-5">
+        {hasLogs ? (
+          <>
+            <h3 className="mb-3 font-sans text-sm font-medium">Where the calories came from</h3>
+            <MacroSplit totals={totals} />
+          </>
+        ) : (
+          <p className="text-ink-muted">
+            Nothing logged yet today.{" "}
+            <Link
+              href="/recipes"
+              className="font-medium text-terracotta-deep underline underline-offset-4"
+            >
+              Pick a recipe
+            </Link>{" "}
+            to start the count.
+          </p>
+        )}
+      </div>
 
       <div className="mt-auto pt-5">
         <GoalForm goal={goal} />

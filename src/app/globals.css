@@ -17,6 +17,16 @@
   --color-mustard: #e3b778;
   --color-mustard-deep: #8a6420;
 
+  /* Produce colours: large fields behind ingredient drawings. Text on them is always ink. */
+  --color-yolk: #f4b942;
+  --color-sky: #bcd4d1;
+  --color-blush: #f0b8a0;
+
+  /* Macro series, checked for colour-blind separation on paper. Always shown with labels. */
+  --color-macro-protein: #b5432c;
+  --color-macro-carbs: #d9992a;
+  --color-macro-fat: #3f7d3a;
+
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
 
@@ -29,6 +39,14 @@
   border: 1px solid var(--color-line);
   border-radius: 0.875rem;
   box-shadow: var(--shadow-warm);
+}
+
+/* Put on a colour field: the terracotta focus ring is too faint there. */
+@utility focus-ink {
+  --focus-ring: var(--color-ink);
+}
+@utility focus-cream {
+  --focus-ring: var(--color-cream);
 }
 
 /* In @layer base so utilities (e.g. font-sans on a heading) can override them;
@@ -52,7 +70,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-terracotta-deep);
+    outline: 2px solid var(--focus-ring, var(--color-terracotta-deep));
     outline-offset: 2px;
   }
 }
