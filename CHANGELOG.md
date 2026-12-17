@@ -10,7 +10,7 @@
 
 ### Changed
 
-- New landing page opening, sign-in, sign-up and password reset pages.
+- New landing page, sign-in, sign-up and password reset pages.
 - The recipe page puts ingredients and method first, then the "Ate this?" form.
 - Form fields use 16px text, so iPhones no longer zoom in when one is focused.
 - `GET /api/recipes` also returns each recipe's ingredient names.

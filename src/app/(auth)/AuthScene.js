@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SITE_NAME } from "@/lib/site";
-import { SHAPES } from "@/components/recipes/shapes";
+import { Shape } from "@/components/recipes/shapes";
 
 // Ingredients cropped by the edges of the page, behind the form card.
 const SCENES = {
@@ -25,14 +25,6 @@ const steps = [
   ["cup", "Log it whenever you eat it"],
   ["tomato", "See what your week adds up to"],
 ];
-
-function Shape({ name, className }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 100 100" className={className}>
-      {SHAPES[name]}
-    </svg>
-  );
-}
 
 export default function AuthScene({ showDemo, children }) {
   const pathname = usePathname();

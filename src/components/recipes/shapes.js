@@ -269,3 +269,11 @@ export const SHAPES = {
     </g>
   ),
 };
+
+export function Shape({ name, className }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 100 100" className={className}>
+      {SHAPES[name]}
+    </svg>
+  );
+}
