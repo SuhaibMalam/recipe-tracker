@@ -1,0 +1,28 @@
+name: Reset demo account
+
+# Visitors share and edit the demo account, and its log is dated relative to
+# each run, so rebuild it every night through the live site's own API.
+on:
+  schedule:
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: reset-demo
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SEED_BASE_URL: https://recipe-tracker-suhaib.vercel.app
+      DEMO_EMAIL: ${{ secrets.DEMO_EMAIL }}
+      DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - run: npm run seed:demo -- --reset
