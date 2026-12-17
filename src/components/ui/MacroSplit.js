@@ -42,7 +42,7 @@ export default function MacroSplit({ totals, className = "" }) {
       </dl>
       {unrecorded > 0 && (
         <p className="mt-3 text-sm text-ink-muted">
-          {formatNumber(unrecorded)} kcal logged without macros.
+          About {formatNumber(Math.round(unrecorded / 10) * 10)} kcal logged without macros.
         </p>
       )}
     </div>

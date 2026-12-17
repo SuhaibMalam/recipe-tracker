@@ -1,7 +1,9 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/session";
 import { getRecipe } from "@/lib/recipes";
+import { coverFor } from "@/lib/cover";
+import Page from "@/components/Page";
+import RecipeCover from "@/components/recipes/RecipeCover";
 import RecipeForm from "@/components/recipes/RecipeForm";
 
 export const metadata = { title: "Edit recipe" };
@@ -12,12 +14,18 @@ export default async function EditRecipePage({ params }) {
   if (!recipe) notFound();
 
   return (
-    <>
-      <Link href={`/recipes/${recipe.id}`} className="text-sm text-ink-muted hover:text-ink">
-        ← {recipe.title}
-      </Link>
-      <h1 className="mt-3 mb-8 text-4xl font-semibold sm:text-5xl">Edit recipe</h1>
+    <Page
+      field={coverFor(recipe).field}
+      art={
+        <RecipeCover
+          recipe={recipe}
+          className="hidden md:absolute md:inset-y-0 md:right-0 md:-z-10 md:block md:w-1/2 md:overflow-visible md:[&_svg]:overflow-visible"
+        />
+      }
+      back={{ href: `/recipes/${recipe.id}`, label: recipe.title }}
+      title="Edit recipe"
+    >
       <RecipeForm recipe={recipe} />
-    </>
+    </Page>
   );
 }

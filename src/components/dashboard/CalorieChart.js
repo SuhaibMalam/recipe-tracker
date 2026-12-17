@@ -92,7 +92,7 @@ export default function CalorieChart({ days, goal, today }) {
                   )}
                   <span
                     role="tooltip"
-                    className="pointer-events-none invisible absolute z-20 whitespace-nowrap rounded-md bg-ink px-2.5 py-1.5 text-xs text-cream shadow-warm group-hover:visible group-focus-visible:visible"
+                    className={`pointer-events-none invisible absolute z-20 whitespace-nowrap rounded-md bg-ink px-2.5 py-1.5 text-xs text-cream shadow-warm group-hover:visible group-focus-visible:visible ${isToday ? "right-0" : ""}`}
                     style={{ bottom: `calc(${pct(calories, top)} + 8px)` }}
                   >
                     {label}

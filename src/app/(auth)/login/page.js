@@ -3,7 +3,7 @@
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { signIn } from "@/lib/auth-client";
+import { signIn, UNREACHABLE } from "@/lib/auth-client";
 import { safeRedirectPath } from "@/lib/safe-redirect";
 import Button from "@/components/ui/Button";
 import Field from "@/components/ui/Field";
@@ -48,7 +48,9 @@ function LoginForm() {
       setError(
         error.status === 429
           ? "Too many attempts. Give it a minute and try again."
-          : "That email and password don't match an account.",
+          : error.status >= 500
+            ? UNREACHABLE
+            : "That email and password don't match an account.",
       );
       setLoading(false);
       return;

@@ -17,7 +17,7 @@ export default function SignOutButton() {
   }
 
   return (
-    <Button variant="ghost" onClick={handleSignOut} disabled={pending}>
+    <Button variant="bar" onClick={handleSignOut} disabled={pending}>
       {pending ? "Signing out…" : "Sign out"}
     </Button>
   );

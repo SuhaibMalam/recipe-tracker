@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased: 2026-12-18 (signed-in pages)
+
+### Changed
+
+- Every signed-in page opens with a full-width block of colour and drawings, under a dark top bar. A recipe page takes the colour of its own cover.
+- Food log entries show their recipe's cover. `GET /api/logs` also returns each entry's ingredient names.
+- The privacy and "not found" pages match.
+
+### Fixed
+
+- Signing in or up with no connection now shows a message instead of leaving the button stuck.
+- Screen readers get one main landmark on the sign-in and "not found" pages.
+
 ## Unreleased: 2026-12-18 (redesign)
 
 ### Added

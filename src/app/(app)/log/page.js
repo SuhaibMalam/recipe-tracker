@@ -4,6 +4,8 @@ import { dailyTotals, listLogs } from "@/lib/logs";
 import { getUserToday } from "@/lib/timezone";
 import { addDays, dateToDay, formatDay } from "@/lib/day";
 import { formatNumber } from "@/lib/format";
+import Page from "@/components/Page";
+import RecipeCover from "@/components/recipes/RecipeCover";
 import MacroSplit from "@/components/ui/MacroSplit";
 import EmptyState from "@/components/ui/EmptyState";
 import ManualLogForm from "@/components/log/ManualLogForm";
@@ -33,12 +35,17 @@ export default async function LogPage() {
   const totalsByDay = new Map(totals.map((t) => [dateToDay(t.day), t]));
 
   return (
-    <>
-      <h1 className="text-4xl sm:text-5xl font-semibold">Food log</h1>
-      <p className="mt-2 text-ink-muted">The last two weeks of what you&apos;ve eaten.</p>
-
-      <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1fr_20rem]">
-        <div className="flex flex-col gap-6">
+    <Page
+      field="sky"
+      shapes={[
+        ["berry", "-top-8 -right-12 size-36 lg:-top-12 lg:right-16 lg:size-72"],
+        ["cup", "hidden lg:block lg:right-96 lg:-bottom-14 lg:size-60"],
+      ]}
+      title="Food log"
+      summary="The last two weeks of what you've eaten."
+    >
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="flex w-full min-w-0 flex-col gap-6">
           {byDay.size === 0 ? (
             <EmptyState title="Nothing logged yet">
               Open one of your{" "}
@@ -48,7 +55,7 @@ export default async function LogPage() {
               >
                 recipes
               </Link>{" "}
-              and hit &ldquo;Log it&rdquo;, or add something on the right.
+              and hit &ldquo;Log it&rdquo;, or add something with the form.
             </EmptyState>
           ) : (
             [...byDay].map(([day, entries]) => {
@@ -71,6 +78,10 @@ export default async function LogPage() {
                     {entries.map((log) => (
                       <li key={log.id} className="group flex items-center gap-3 px-5 py-3">
                         {/* Faded while DeleteLogButton is offering Undo. */}
+                        <RecipeCover
+                          recipe={{ title: log.name, ...log.recipe }}
+                          className="aspect-video w-14 shrink-0 sm:w-20 rounded-lg group-has-[[data-removing]]:opacity-50"
+                        />
                         <div className="min-w-0 flex-1 group-has-[[data-removing]]:opacity-50">
                           <p className="truncate font-medium group-has-[[data-removing]]:line-through">
                             {log.recipeId ? (
@@ -108,6 +119,6 @@ export default async function LogPage() {
           <ManualLogForm today={today} />
         </aside>
       </div>
-    </>
+    </Page>
   );
 }

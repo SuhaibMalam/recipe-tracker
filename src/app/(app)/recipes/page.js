@@ -5,6 +5,7 @@ import { recipeSearchSchema } from "@/lib/validations/search";
 import { plural } from "@/lib/format";
 import { buttonClasses } from "@/components/ui/Button";
 import { inputClasses } from "@/components/ui/Field";
+import Page from "@/components/Page";
 import EmptyState from "@/components/ui/EmptyState";
 import RecipeCard from "@/components/recipes/RecipeCard";
 
@@ -27,43 +28,45 @@ export default async function RecipesPage({ searchParams }) {
   if (q) summary = `${plural(total, "match", "matches")} for “${q}”.`;
 
   return (
-    <>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-4xl sm:text-5xl font-semibold">Recipes</h1>
-          <p className="mt-2 text-ink-muted" aria-live="polite">
-            {summary}
-          </p>
-        </div>
-        <Link href="/recipes/new" className={buttonClasses("primary")}>
-          New recipe
-        </Link>
-      </div>
-
-      {/* A plain GET form: works before JS loads and gives shareable URLs. */}
-      <form role="search" action="/recipes" className="mt-6 flex gap-2">
-        <label htmlFor="recipe-search" className="sr-only">
-          Search recipes by name or ingredient
-        </label>
-        <input
-          id="recipe-search"
-          type="search"
-          name="q"
-          defaultValue={q}
-          placeholder="Search by name or ingredient"
-          className={`${inputClasses} max-w-sm`}
-        />
-        <button type="submit" className={buttonClasses("secondary")}>
-          Search
-        </button>
-        {q && (
-          <Link href="/recipes" className={buttonClasses("ghost")}>
-            Clear
+    <Page
+      field="sage"
+      shapes={[
+        ["carrot", "-top-8 -right-10 size-36 rotate-12 lg:-top-10 lg:right-16 lg:size-72"],
+        ["garlic", "hidden -rotate-12 lg:block lg:right-96 lg:-bottom-16 lg:size-56"],
+      ]}
+      title="Recipes"
+      summary={<span aria-live="polite">{summary}</span>}
+      actions={
+        <>
+          {/* A plain GET form: works before JS loads and gives shareable URLs. */}
+          <form role="search" action="/recipes" className="flex w-full max-w-lg gap-2">
+            <label htmlFor="recipe-search" className="sr-only">
+              Search recipes by name or ingredient
+            </label>
+            <input
+              id="recipe-search"
+              type="search"
+              name="q"
+              defaultValue={q}
+              placeholder="Search by name or ingredient"
+              className={inputClasses}
+            />
+            <button type="submit" className={buttonClasses("ink")}>
+              Search
+            </button>
+            {q && (
+              <Link href="/recipes" className={buttonClasses("outline")}>
+                Clear
+              </Link>
+            )}
+          </form>
+          <Link href="/recipes/new" className={buttonClasses("outline")}>
+            New recipe
           </Link>
-        )}
-      </form>
-
-      <div className="mt-8">
+        </>
+      }
+    >
+      <div>
         {recipes.length ? (
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {recipes.map((recipe) => (
@@ -109,6 +112,6 @@ export default async function RecipesPage({ searchParams }) {
           )}
         </nav>
       )}
-    </>
+    </Page>
   );
 }

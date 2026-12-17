@@ -8,6 +8,7 @@ import { addDays, dateToDay } from "@/lib/day";
 import { formatNumber, plural } from "@/lib/format";
 import { buttonClasses } from "@/components/ui/Button";
 import EmptyState from "@/components/ui/EmptyState";
+import Page from "@/components/Page";
 import RecipeCover from "@/components/recipes/RecipeCover";
 import TodaySummary from "@/components/dashboard/TodaySummary";
 import CalorieChart from "@/components/dashboard/CalorieChart";
@@ -19,7 +20,7 @@ const ZERO = { calories: 0, protein: 0, carbs: 0, fat: 0 };
 function RecipeShelf({ title, items, empty, meta }) {
   return (
     <section aria-label={title}>
-      <h2 className="text-2xl font-semibold">{title}</h2>
+      <h2 className="text-3xl font-semibold">{title}</h2>
       {items.length === 0 ? (
         <p className="mt-3 text-ink-muted">{empty}</p>
       ) : (
@@ -62,39 +63,40 @@ export default async function DashboardPage() {
   const firstName = user.name.split(" ")[0];
 
   return (
-    <>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-4xl font-semibold sm:text-5xl">Hi, {firstName}.</h1>
-          <p className="mt-2 text-ink-muted">Here&apos;s what&apos;s cooking.</p>
-        </div>
-        <div className="flex gap-2">
-          <Link href="/log" className={buttonClasses("secondary")}>
+    <Page
+      field="yolk"
+      shapes={[
+        ["tomato", "-top-10 -right-14 size-40 rotate-12 lg:-top-16 lg:right-10 lg:size-80"],
+        ["leaf", "hidden -rotate-12 lg:block lg:right-96 lg:-bottom-10 lg:size-52"],
+      ]}
+      title={`Hi, ${firstName}.`}
+      summary="Here's what's cooking."
+      actions={
+        <>
+          <Link href="/log" className={buttonClasses("ink")}>
             Log food
           </Link>
-          <Link href="/recipes/new" className={buttonClasses("primary")}>
+          <Link href="/recipes/new" className={buttonClasses("outline")}>
             New recipe
           </Link>
-        </div>
-      </div>
-
+        </>
+      }
+    >
       {recipeCount === 0 && totals.length === 0 ? (
-        <div className="mt-10">
-          <EmptyState
-            title="Your recipe box is empty"
-            action={
-              <Link href="/recipes/new" className={buttonClasses("primary")}>
-                Add your first recipe
-              </Link>
-            }
-          >
-            Add a recipe you make often. Once it&apos;s in, you can log it in one tap and watch your
-            week add up.
-          </EmptyState>
-        </div>
+        <EmptyState
+          title="Your recipe box is empty"
+          action={
+            <Link href="/recipes/new" className={buttonClasses("primary")}>
+              Add your first recipe
+            </Link>
+          }
+        >
+          Add a recipe you make often. Once it&apos;s in, you can log it in one tap and watch your
+          week add up.
+        </EmptyState>
       ) : (
-        <div className="mt-8 grid gap-12">
-          <div className="grid gap-6 lg:grid-cols-[22rem_1fr]">
+        <div className="grid grid-cols-1 gap-14">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[22rem_minmax(0,1fr)]">
             <TodaySummary
               totals={byDay.get(today) ?? ZERO}
               hasLogs={byDay.has(today)}
@@ -116,6 +118,6 @@ export default async function DashboardPage() {
           />
         </div>
       )}
-    </>
+    </Page>
   );
 }

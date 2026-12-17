@@ -38,7 +38,7 @@ export default function LogRecipeForm({ recipeId, today }) {
       <h2 className="text-lg font-semibold">Ate this?</h2>
       <p className="mt-1 text-sm text-ink-muted">Add it to your food log.</p>
 
-      <div className="mt-4 grid grid-cols-[6rem_1fr] gap-3">
+      <div className="mt-4 grid grid-cols-[6rem_minmax(0,1fr)] gap-3">
         <div>
           <label htmlFor="log-servings" className="mb-1.5 block text-sm font-medium">
             Servings

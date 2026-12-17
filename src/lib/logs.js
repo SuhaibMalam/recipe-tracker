@@ -19,6 +19,7 @@ export function listLogs(userId, { from, to }) {
       carbs: true,
       fat: true,
       recipeId: true,
+      recipe: { select: coverSelect },
     },
   });
 }
