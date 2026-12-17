@@ -1,6 +1,10 @@
 # Recipe Tracker
 
+[![CI](https://github.com/SuhaibMalam/recipe-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/SuhaibMalam/recipe-tracker/actions/workflows/ci.yml)
+
 Save the recipes you actually cook, log what you eat, and see what your week adds up to.
+
+**[Open the live app](https://recipe-tracker-suhaib.vercel.app)** and choose **Try the demo**. No sign-up needed.
 
 ![Dashboard](docs/screenshots/dashboard.png)
 

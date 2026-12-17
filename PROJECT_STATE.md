@@ -4,7 +4,11 @@ Current state of the codebase for whoever picks it up next. The README covers ar
 
 _Last updated: 2026-12-17_
 
-The app is deployed on Vercel. The sections below the status table are a history of earlier work.
+The app is live at https://recipe-tracker-suhaib.vercel.app. Sign-in only works on that address, so other Vercel addresses must redirect to it (`next.config.mjs`). The nightly demo reset runs from GitHub Actions once the `DEMO_EMAIL` and `DEMO_PASSWORD` secrets exist.
+
+Before inviting real users: separate production and development databases, verify email addresses, add error monitoring, and test a database restore.
+
+The sections below the status table are a history of earlier work.
 
 ## Stack (verified from package.json / node_modules)
 

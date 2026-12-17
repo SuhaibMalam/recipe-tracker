@@ -174,6 +174,11 @@ async function mustDelete(path) {
   if (status !== 204 && status !== 404) throw new Error(`DELETE ${path} failed: ${status}`);
 }
 
+async function mustLog(entry) {
+  const { status, json } = await call("/api/logs", "POST", entry);
+  if (status !== 201) throw new Error(`Log entry failed: ${status} ${JSON.stringify(json)}`);
+}
+
 // Wipes the demo user's own data (logs first, so recipe deletes don't have to
 // null out log references). Only ever touches the signed-in demo account.
 async function resetDemo() {
@@ -231,7 +236,7 @@ async function main() {
     const day = localDay(offset);
     const meals = [ids[1], ids[2 + Math.floor(rand() * 4)], ids[Math.floor(rand() * ids.length)]];
     for (const recipeId of meals.slice(0, offset === 0 ? 2 : 3)) {
-      await call("/api/logs", "POST", {
+      await mustLog({
         source: "recipe",
         recipeId,
         servings: rand() > 0.7 ? 1.5 : 1,
@@ -240,7 +245,7 @@ async function main() {
       entries++;
     }
     const [name, calories, protein, carbs, fat] = extras[Math.floor(rand() * extras.length)];
-    await call("/api/logs", "POST", { source: "manual", name, calories, protein, carbs, fat, day });
+    await mustLog({ source: "manual", name, calories, protein, carbs, fat, day });
     entries++;
   }
 

@@ -1,6 +1,6 @@
 import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
-import { SITE_NAME } from "@/lib/site";
+import { AUTHOR, SITE_NAME } from "@/lib/site";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -20,6 +20,7 @@ export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
   title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
   description,
+  authors: [AUTHOR],
   openGraph: { title: SITE_NAME, description, type: "website" },
 };
 

@@ -107,6 +107,14 @@ export default function RegisterPage() {
         </Button>
       </form>
 
+      <p className="mt-4 text-sm text-ink-muted">
+        See{" "}
+        <Link href="/privacy" className="underline underline-offset-4 hover:text-ink">
+          what we store and how to delete it
+        </Link>
+        .
+      </p>
+
       <p className="mt-8 text-sm text-ink-muted">
         Already have an account?{" "}
         <Link
