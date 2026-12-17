@@ -24,6 +24,7 @@
 ### Security
 
 - The post-login `?next=` redirect could send you to another site (for example `/%09/evil.example`). The path is now parsed the way a browser parses it, and only same-origin paths are returned.
+- Updated Next.js to 16.5.3, Better Auth to 1.7.30, Nodemailer to 10.6.7 and Zod to 4.6.7 to clear published advisories. The remaining ones come from Prisma and Vitest and need major upgrades.
 
 ### Fixed
 
