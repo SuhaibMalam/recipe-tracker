@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased: 2026-12-17
+
+### Security
+
+- The post-login `?next=` redirect could send you to another site (for example `/%09/evil.example`). The path is now parsed the way a browser parses it, and only same-origin paths are returned.
+
+### Fixed
+
+- A manual food log entry with blank calories was saved as 0 kcal. It now asks you to enter the calories.
+
 ## Unreleased — 2026-10-01 (audit fixes)
 
 ### Added

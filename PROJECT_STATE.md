@@ -2,7 +2,9 @@
 
 Current state of the codebase for whoever picks it up next. The README covers architecture and design decisions; this file tracks status and what's next.
 
-_Last updated: 2026-09-24_
+_Last updated: 2026-12-17_
+
+The app is deployed on Vercel. The sections below the status table are a history of earlier work.
 
 ## Stack (verified from package.json / node_modules)
 
@@ -13,17 +15,17 @@ _Last updated: 2026-09-24_
 
 ## Status
 
-| Phase                                           | State                                         |
-| ----------------------------------------------- | --------------------------------------------- |
-| 0 — Fix broken build, migration drift, deps     | Done                                          |
-| 0.5 — "Warm Kitchen" design system              | Done                                          |
-| 1 — Recipe CRUD                                 | Done                                          |
-| 2 — Nutrition logging                           | Done                                          |
-| 3 — Dashboard analytics                         | Done                                          |
-| 4 — Polish (search, pagination, a11y, security) | Done, except image upload (needs S3)          |
-| 5 — Tests                                       | Done — 27 unit + 17 integration               |
-| 6 — CI + docs                                   | Done — CI not yet run on GitHub (push needed) |
-| 7 — AWS deployment                              | **Next.**                                     |
+| Phase                                           | State                                |
+| ----------------------------------------------- | ------------------------------------ |
+| 0 — Fix broken build, migration drift, deps     | Done                                 |
+| 0.5 — "Warm Kitchen" design system              | Done                                 |
+| 1 — Recipe CRUD                                 | Done                                 |
+| 2 — Nutrition logging                           | Done                                 |
+| 3 — Dashboard analytics                         | Done                                 |
+| 4 — Polish (search, pagination, a11y, security) | Done, except image upload (needs S3) |
+| 5 — Tests                                       | Done                                 |
+| 6 — CI + docs                                   | Done                                 |
+| 7 — Deployment                                  | Done on Vercel; AWS not started      |
 
 ## Verified by hand (2026-09-24)
 
@@ -50,7 +52,7 @@ _Last updated: 2026-09-24_
 
 Dependency patches, CI actions v5, data access only via `src/lib`, dead exports removed, demo reset, tests for `/api/me`, `/api/demo`, `proxy.js`. Remaining audit items are sequenced with deployment (monitoring, nightly demo reset) and after launch (password reset/email verification, CSP, table cleanup).
 
-## Next: Phase 7 — AWS
+## Later, optional: move to AWS
 
 Decide together, then do step by step:
 
