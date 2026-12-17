@@ -36,7 +36,7 @@ Browser ──► proxy.js (cookie present? else → /login?next=…)
 ```
 src/
 ├── app/
-│   ├── (auth)/          login, register — shared split-screen layout
+│   ├── (auth)/          sign in, register, password reset. Shared split-screen layout
 │   ├── (app)/           signed-in area — shared header, auth check, loading/error states
 │   └── api/             REST route handlers
 ├── components/          ui/ primitives, recipes/, log/, dashboard/
@@ -61,7 +61,7 @@ tests/
 | DELETE | `/api/logs/:id`    | `204` / `404`                                                               |
 | PATCH  | `/api/me`          | `{ calorieGoal: number \| null }`                                           |
 
-Every endpoint returns `401` without a session.
+Every endpoint in this table returns `401` without a session. `/api/auth/*` and `POST /api/demo` are public.
 
 ## Design decisions
 
@@ -84,10 +84,10 @@ Every endpoint returns `401` without a session.
 ### Known limits (and what I'd do next)
 
 - Recipe search uses `ILIKE '%term%'`, which scans a user's recipes. Fine at hundreds per user; a `pg_trgm` GIN index would be the next step.
-- Sign-up tells you when an email is already registered. The auth API reveals this anyway, so hiding it in the form would only frustrate real users; stopping email probing properly needs verification emails, plus a password-reset flow.
+- Sign-up tells you when an email is already registered. The auth API reveals this anyway, so hiding it in the form would only frustrate real users. Stopping email probing needs verification emails.
 - The timezone comes from a cookie. If the app ever sends reminders from the server, it should be stored on the user.
-- No image upload yet — it's planned alongside deployment (S3 with presigned uploads).
-- No Content-Security-Policy yet: Next's inline scripts need per-request nonces, which I'll add with deployment.
+- No image upload yet. The plan is S3 with presigned uploads.
+- No Content-Security-Policy yet. Next's inline scripts need per-request nonces.
 
 ## Running it locally
 

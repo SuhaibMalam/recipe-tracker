@@ -22,6 +22,11 @@ describe("logSchema", () => {
     expect(logSchema.safeParse({ source: "manual", name: "x", day: today }).success).toBe(false);
   });
 
+  it.each([[""], ["   "], [null]])("does not read blank calories (%j) as 0", (calories) => {
+    const result = logSchema.safeParse({ source: "manual", name: "x", calories, day: today });
+    expect(result.error?.issues[0].message).toBe("Enter the calories");
+  });
+
   it("rejects an unknown source instead of guessing", () => {
     expect(logSchema.safeParse({ source: "other", day: today }).success).toBe(false);
   });

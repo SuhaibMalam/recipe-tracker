@@ -29,11 +29,15 @@ export const recipeLogSchema = z.object({
 export const manualLogSchema = z.object({
   source: z.literal("manual"),
   name: z.string().trim().min(1, "What did you eat?").max(120, "Keep it under 120 characters"),
-  calories: z.coerce
-    .number("Enter the calories")
-    .int("Use a whole number")
-    .min(0, "Can't be negative")
-    .max(10000, "That's more than a meal"),
+  // Number("") and Number(null) are 0, so blank is turned into "missing" first.
+  calories: z.preprocess(
+    (v) => (v === null || String(v).trim() === "" ? undefined : v),
+    z.coerce
+      .number("Enter the calories")
+      .int("Use a whole number")
+      .min(0, "Can't be negative")
+      .max(10000, "That's more than a meal"),
+  ),
   protein: macro,
   carbs: macro,
   fat: macro,
