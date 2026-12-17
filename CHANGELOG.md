@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased: 2026-12-17 (real visitors)
+
+### Added
+
+- Privacy page at `/privacy`, linked from the footer and sign-up: what is stored, where, and how to delete it.
+- Fallback page for errors in the root layout, and a `robots.txt` that keeps signed-in pages out of search.
+- Nightly rebuild of the demo account (`.github/workflows/reset-demo.yml`). It needs the `DEMO_EMAIL` and `DEMO_PASSWORD` repository secrets.
+- CI reports dependency advisories without failing the build.
+
+### Changed
+
+- Landing page: tighter screenshots without browser scrollbars, an image for step 3, and author and privacy links.
+- The old `recipe-tracker-azure` address redirects to the live one, where sign-in works.
+- Line endings are LF on every platform, and the Node version comes from `.nvmrc`.
+
+### Fixed
+
+- `seed:demo` stops with an error if a log entry is refused, instead of reporting success.
+
 ## Unreleased: 2026-12-17
 
 ### Security

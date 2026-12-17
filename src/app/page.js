@@ -3,12 +3,13 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/session";
 import { demoEnabled } from "@/lib/demo";
-import { REPO_URL, SITE_NAME } from "@/lib/site";
+import { AUTHOR, REPO_URL, SITE_NAME } from "@/lib/site";
 import { buttonClasses } from "@/components/ui/Button";
 import RecipeCardIllustration from "@/components/RecipeCardIllustration";
 import dashboardShot from "../../public/screenshots/dashboard.png";
 import recipeShot from "../../public/screenshots/recipe.png";
 import logShot from "../../public/screenshots/log.png";
+import weekShot from "../../public/screenshots/week.png";
 
 const steps = [
   {
@@ -22,6 +23,12 @@ const steps = [
     body: "Pick the recipe and how many servings. Had something else? Add it by hand. Every day adds itself up.",
     image: logShot,
     alt: "The food log, grouped by day with calorie and macro totals for each day.",
+  },
+  {
+    title: "See the week",
+    body: "Today against your goal, the last seven days side by side, and the recipes you keep coming back to.",
+    image: weekShot,
+    alt: "Today's calories and macros beside a bar chart of the last seven days, with a line marking the daily goal.",
   },
 ];
 
@@ -116,28 +123,33 @@ export default async function Home() {
                 <Screenshot src={step.image} alt={step.alt} />
               </li>
             ))}
-            <li className="flex gap-4 lg:max-w-[18rem]">
-              <span aria-hidden="true" className="font-serif text-4xl leading-none text-terracotta">
-                3
-              </span>
-              <div>
-                <h3 className="text-xl font-semibold">See the week</h3>
-                <p className="mt-2 text-ink-muted">
-                  The overview above: today against your goal, the last seven days, and the recipes
-                  you keep coming back to.
-                </p>
-              </div>
-            </li>
           </ol>
         </section>
       </main>
 
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-ink-muted sm:px-6">
-          <p>Built with Next.js, PostgreSQL, Prisma and Better Auth.</p>
-          <a href={REPO_URL} className="font-medium text-ink underline-offset-4 hover:underline">
-            Source on GitHub
-          </a>
+          <p>
+            Built by{" "}
+            <a
+              href={AUTHOR.url}
+              className="font-medium text-ink underline-offset-4 hover:underline"
+            >
+              {AUTHOR.name}
+            </a>{" "}
+            with Next.js, PostgreSQL, Prisma and Better Auth.
+          </p>
+          <div className="flex gap-5">
+            <Link
+              href="/privacy"
+              className="font-medium text-ink underline-offset-4 hover:underline"
+            >
+              Privacy
+            </Link>
+            <a href={REPO_URL} className="font-medium text-ink underline-offset-4 hover:underline">
+              Source on GitHub
+            </a>
+          </div>
         </div>
       </footer>
     </div>
