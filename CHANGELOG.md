@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased: 2026-12-26 (demo reset)
+
+### Fixed
+
+- The nightly demo rebuild failed from 2026-12-19 with "Invalid email address" because the `DEMO_EMAIL` and `DEMO_PASSWORD` secrets were missing and GitHub passes them as empty text. `npm run seed:demo` now treats empty values as unset, and against any site other than localhost it stops with an error naming the missing variable instead of using the local default password.
+
 ## Unreleased: 2026-12-18 (redesign)
 
 ### Added

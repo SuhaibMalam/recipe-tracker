@@ -8,12 +8,17 @@
 //
 // Log dates are relative to the run, so run --reset daily to keep "today" filled.
 
-const BASE = process.env.SEED_BASE_URL ?? "http://localhost:3000";
-const DEMO = {
-  name: "Demo Cook",
-  email: process.env.DEMO_EMAIL ?? "demo@recipetracker.app",
-  password: process.env.DEMO_PASSWORD ?? "try-the-demo-2026",
-};
+import { readSeedConfig } from "./demo-credentials.mjs";
+
+let config;
+try {
+  config = readSeedConfig(process.env);
+} catch (err) {
+  console.error(err.message);
+  process.exit(1);
+}
+const BASE = config.base;
+const DEMO = { name: "Demo Cook", email: config.email, password: config.password };
 
 const recipes = [
   {
