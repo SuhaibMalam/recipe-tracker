@@ -12,9 +12,9 @@ The sections below the status table are a history of earlier work.
 
 ## Stack (verified from package.json / node_modules)
 
-- Next.js 16.3.6 (App Router, Turbopack), React 19.2.4, plain JavaScript, Tailwind CSS 4
+- Next.js 16.5.3 (App Router, Turbopack), React 19.2.4, plain JavaScript, Tailwind CSS 4
 - Prisma 6.19.3 + PostgreSQL (Neon, `us-east-1`)
-- Better Auth 1.7.6 (pinned `~1.7.x`). Its database schema has changed even in patch releases (1.7.0 added `Account.issuer`, 1.7.6 removed it). After any upgrade, run `npm run test:integration`: `demo-api.test.js` does a real sign-up and fails on schema drift.
+- Better Auth 1.7.30 (pinned `~1.7.x`). Its database schema has changed even in patch releases (1.7.0 added `Account.issuer`, 1.7.6 removed it). After any upgrade, run `npm run test:integration`: `demo-api.test.js` does a real sign-up and fails on schema drift.
 - Zod 4, Vitest 3, Prettier 3, Node ≥ 22
 
 ## Status
