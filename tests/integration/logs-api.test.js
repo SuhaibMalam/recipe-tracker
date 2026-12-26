@@ -125,6 +125,39 @@ describe("GET /api/logs", () => {
     expect(body.logs.map((l) => l.name).sort()).toEqual(["six days ago", "today"]);
   });
 
+  it("returns the recipe's ingredient names, and null for a manual entry", async () => {
+    const recipe = await recipeFor(alice, {
+      recipeIngredients: {
+        create: {
+          quantity: 200,
+          unit: "g",
+          ingredient: {
+            connectOrCreate: { where: { name: "red lentils" }, create: { name: "red lentils" } },
+          },
+        },
+      },
+    });
+    await postLog({ source: "recipe", recipeId: recipe.id, servings: 1, day: today });
+    await prisma.nutritionLog.create({
+      data: {
+        userId: alice.id,
+        day: new Date(`${today}T00:00:00Z`),
+        name: "Flat white",
+        calories: 120,
+        protein: 0,
+        carbs: 0,
+        fat: 0,
+      },
+    });
+
+    const body = await (await logs.GET(request("/api/logs"))).json();
+    const recipes = Object.fromEntries(body.logs.map((l) => [l.name, l.recipe]));
+    expect(recipes).toEqual({
+      [soup.title]: { recipeIngredients: [{ ingredient: { name: "red lentils" } }] },
+      "Flat white": null,
+    });
+  });
+
   it("rejects a reversed range", async () => {
     const res = await logs.GET(request("/api/logs?from=2026-09-10&to=2026-09-01"));
     expect(res.status).toBe(400);
