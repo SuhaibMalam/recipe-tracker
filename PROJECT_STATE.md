@@ -2,9 +2,11 @@
 
 Current state of the codebase for whoever picks it up next. The README covers architecture and design decisions; this file tracks status and what's next.
 
-_Last updated: 2026-12-18_
+_Last updated: 2026-12-26_
 
-The app is live at https://recipe-tracker-suhaib.vercel.app. Sign-in only works on that address, so other Vercel addresses must redirect to it (`next.config.mjs`). The nightly demo reset runs from GitHub Actions once the `DEMO_EMAIL` and `DEMO_PASSWORD` secrets exist.
+The app is live at https://recipe-tracker-suhaib.vercel.app. Sign-in only works on that address, so other Vercel addresses must redirect to it (`next.config.mjs`). The nightly demo reset (GitHub Actions) has failed every night since 2026-12-19 because the `DEMO_EMAIL` and `DEMO_PASSWORD` repository secrets don't exist, so the demo's food log is empty. Adding both secrets (same values as Vercel production) fixes it; branch `fix/demo-reset` makes the script stop with a clear message when they are missing.
+
+Preview deployments appear to use the production database: a preview showed the production demo account's data on 2026-12-26.
 
 Before inviting real users: separate production and development databases, verify email addresses, add error monitoring, and test a database restore.
 
