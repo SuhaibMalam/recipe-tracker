@@ -5,7 +5,7 @@ import { getRecipe } from "@/lib/recipes";
 import { formatAmount, formatNumber } from "@/lib/format";
 import { buttonClasses } from "@/components/ui/Button";
 import { coverFor } from "@/lib/cover";
-import Page from "@/components/Page";
+import Page, { ART_HALF } from "@/components/Page";
 import RecipeCover from "@/components/recipes/RecipeCover";
 import DeleteRecipeButton from "@/components/recipes/DeleteRecipeButton";
 import LogRecipeForm from "@/components/log/LogRecipeForm";
@@ -41,12 +41,7 @@ export default async function RecipePage({ params }) {
     <Page
       as="article"
       field={coverFor(recipe).field}
-      art={
-        <RecipeCover
-          recipe={recipe}
-          className="aspect-video md:absolute md:inset-y-0 md:right-0 md:-z-10 md:aspect-auto md:w-1/2 md:overflow-visible md:[&_svg]:overflow-visible"
-        />
-      }
+      art={<RecipeCover recipe={recipe} className={`aspect-video ${ART_HALF}`} />}
       back={{ href: "/recipes", label: "Recipes" }}
       title={recipe.title}
       summary={recipe.description}
