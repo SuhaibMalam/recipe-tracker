@@ -12,7 +12,7 @@ export default function NavLink({ href, children }) {
       href={href}
       aria-current={active ? "page" : undefined}
       className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-        active ? "bg-cream-dark text-ink" : "text-ink-muted hover:bg-cream-dark/60 hover:text-ink"
+        active ? "bg-cream text-ink" : "text-cream/80 hover:bg-cream/10 hover:text-cream"
       }`}
     >
       {children}

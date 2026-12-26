@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { signUp } from "@/lib/auth-client";
+import { signUp, serverErrorMessage } from "@/lib/auth-client";
 import Button from "@/components/ui/Button";
 import Field from "@/components/ui/Field";
 import Alert from "@/components/ui/Alert";
@@ -40,6 +40,8 @@ export default function RegisterPage() {
     if (error) {
       if (error.status === 429) {
         setError("Too many attempts. Give it a minute and try again.");
+      } else if (error.status >= 500) {
+        setError(serverErrorMessage(error));
       } else if (error.code === EMAIL_TAKEN) {
         setError(
           <>

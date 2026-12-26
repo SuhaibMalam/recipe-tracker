@@ -44,7 +44,7 @@ export default function AuthScene({ showDemo, children }) {
         </Link>
       </header>
 
-      <div className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-16 px-4 pt-6 pb-24 sm:px-6 lg:grid-cols-[1fr_28rem]">
+      <main className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-16 px-4 pt-6 pb-24 sm:px-6 lg:grid-cols-[1fr_28rem]">
         <div className="hidden lg:block">
           {joining ? (
             <>
@@ -67,7 +67,7 @@ export default function AuthScene({ showDemo, children }) {
           )}
         </div>
 
-        <main className="mx-auto w-full max-w-md">
+        <div className="mx-auto w-full max-w-md">
           <div className="rounded-2xl bg-paper p-6 shadow-warm-lg sm:p-10">{children}</div>
           {showDemo && pathname === "/login" && (
             <form
@@ -84,8 +84,8 @@ export default function AuthScene({ showDemo, children }) {
               </button>
             </form>
           )}
-        </main>
-      </div>
+        </div>
+      </main>
     </div>
   );
 }

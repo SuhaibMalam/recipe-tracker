@@ -27,7 +27,7 @@ export default function DeleteRecipeButton({ id }) {
 
   if (!confirming) {
     return (
-      <Button variant="danger" onClick={() => setConfirming(true)}>
+      <Button variant="outline" onClick={() => setConfirming(true)}>
         Delete
       </Button>
     );
@@ -35,14 +35,14 @@ export default function DeleteRecipeButton({ id }) {
 
   return (
     <div role="group" aria-label="Confirm delete" className="flex items-center gap-2">
-      <span className="text-sm text-ink-muted" aria-live="polite">
+      <span className="text-sm font-medium" aria-live="polite">
         {failed ? "Couldn't delete. Try again?" : "Delete for good?"}
       </span>
       {/* Focus the safe choice so a double Enter can't delete by accident. */}
-      <Button variant="ghost" onClick={() => setConfirming(false)} disabled={pending} autoFocus>
+      <Button variant="outline" onClick={() => setConfirming(false)} disabled={pending} autoFocus>
         Keep it
       </Button>
-      <Button onClick={handleDelete} disabled={pending}>
+      <Button variant="ink" onClick={handleDelete} disabled={pending}>
         {pending ? "Deleting…" : "Yes, delete"}
       </Button>
     </div>

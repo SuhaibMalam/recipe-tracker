@@ -1,7 +1,7 @@
 import { coverFor } from "@/lib/cover";
 import { SHAPES } from "@/components/recipes/shapes";
 
-const FIELDS = {
+export const FIELDS = {
   yolk: "bg-yolk",
   sky: "bg-sky",
   sage: "bg-sage",

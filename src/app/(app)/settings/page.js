@@ -1,5 +1,6 @@
 import { requireUser } from "@/lib/session";
 import { isDemoUser } from "@/lib/demo";
+import Page from "@/components/Page";
 import ProfileForm from "@/components/settings/ProfileForm";
 import PasswordForm from "@/components/settings/PasswordForm";
 import DeleteAccountForm from "@/components/settings/DeleteAccountForm";
@@ -27,17 +28,22 @@ export default async function SettingsPage() {
   const user = await requireUser();
 
   return (
-    <>
-      <h1 className="text-4xl sm:text-5xl font-semibold">Settings</h1>
-      <p className="mt-2 text-ink-muted">Signed in as {user.email}.</p>
-
+    <Page
+      field="blush"
+      shapes={[
+        ["lemon", "-top-8 -right-12 size-36 lg:-top-12 lg:right-16 lg:size-72"],
+        ["leaf", "hidden -rotate-12 lg:block lg:right-96 lg:-bottom-14 lg:size-56"],
+      ]}
+      title="Settings"
+      summary={`Signed in as ${user.email}.`}
+    >
       {isDemoUser(user) ? (
-        <p className="card mt-8 p-5 text-sm text-ink-muted">
+        <p className="card p-6 text-ink-muted">
           This is the shared demo account, so its name and password can&apos;t be changed and it
           can&apos;t be deleted. Create your own account to try settings.
         </p>
       ) : (
-        <div className="card mt-8 p-6 sm:p-8">
+        <div className="card p-6 sm:p-8">
           <Section id="profile-heading" title="Profile" description="How we greet you.">
             <ProfileForm name={user.name} />
           </Section>
@@ -57,6 +63,6 @@ export default async function SettingsPage() {
           </Section>
         </div>
       )}
-    </>
+    </Page>
   );
 }

@@ -4,6 +4,8 @@ import { requireUser } from "@/lib/session";
 import { getRecipe } from "@/lib/recipes";
 import { formatAmount, formatNumber } from "@/lib/format";
 import { buttonClasses } from "@/components/ui/Button";
+import { coverFor } from "@/lib/cover";
+import Page, { ART_HALF } from "@/components/Page";
 import RecipeCover from "@/components/recipes/RecipeCover";
 import DeleteRecipeButton from "@/components/recipes/DeleteRecipeButton";
 import LogRecipeForm from "@/components/log/LogRecipeForm";
@@ -36,50 +38,43 @@ export default async function RecipePage({ params }) {
   const hasNutrition = nutrition.some(([, value]) => value !== null);
 
   return (
-    <article>
-      <Link href="/recipes" className="text-sm text-ink-muted hover:text-ink">
-        ← Recipes
-      </Link>
-
-      <header className="card mt-4 grid overflow-hidden md:grid-cols-2">
-        <RecipeCover recipe={recipe} className="aspect-[16/9] md:order-last md:aspect-auto" />
-        <div className="flex min-w-0 flex-col p-6 sm:p-8 md:min-h-80">
-          <h1 className="text-4xl leading-[1.1] font-semibold wrap-break-word hyphens-auto sm:text-5xl md:text-4xl lg:text-5xl">
-            {recipe.title}
-          </h1>
-          {recipe.description && (
-            <p className="mt-4 text-lg text-ink-muted">{recipe.description}</p>
-          )}
-          <div className="mt-auto flex flex-wrap items-center gap-2 pt-8">
-            <Link href={`/recipes/${recipe.id}/edit`} className={buttonClasses("secondary")}>
-              Edit
-            </Link>
-            <DeleteRecipeButton id={recipe.id} />
-          </div>
-        </div>
-      </header>
-
-      <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-y border-line py-5">
+    <Page
+      as="article"
+      field={coverFor(recipe).field}
+      art={<RecipeCover recipe={recipe} className={`aspect-video ${ART_HALF}`} />}
+      back={{ href: "/recipes", label: "Recipes" }}
+      title={recipe.title}
+      summary={recipe.description}
+      actions={
+        <>
+          <Link href={`/recipes/${recipe.id}/edit`} className={buttonClasses("ink")}>
+            Edit
+          </Link>
+          <DeleteRecipeButton id={recipe.id} />
+        </>
+      }
+    >
+      <dl className="flex flex-wrap justify-between gap-x-8 gap-y-5 rounded-2xl bg-ink px-6 py-6 text-cream sm:px-8">
         <div className="flex flex-col-reverse">
-          <dt className="text-sm text-ink-muted">Serves</dt>
-          <dd className="font-serif text-3xl font-semibold">{recipe.servings}</dd>
+          <dt className="text-sm text-cream/80">Serves</dt>
+          <dd className="font-serif text-4xl font-semibold">{recipe.servings}</dd>
         </div>
         {hasNutrition &&
           nutrition.map(([label, value, unit]) => (
             <div key={label} className="flex flex-col-reverse">
-              <dt className="text-sm text-ink-muted">{label} per serving</dt>
-              <dd className="font-serif text-3xl font-semibold">
+              <dt className="text-sm text-cream/80">{label} per serving</dt>
+              <dd className="font-serif text-4xl font-semibold">
                 {value === null ? "—" : formatNumber(value)}
-                {value !== null && <span className="ml-0.5 text-base text-ink-muted">{unit}</span>}
+                {value !== null && <span className="ml-0.5 text-base text-cream/80">{unit}</span>}
               </dd>
             </div>
           ))}
       </dl>
 
-      <div className="mt-10 grid gap-10 md:grid-cols-[20rem_1fr]">
+      <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-[20rem_minmax(0,1fr)]">
         <div>
           <section aria-labelledby="ingredients-heading" className="card h-fit p-6">
-            <h2 id="ingredients-heading" className="text-2xl font-semibold">
+            <h2 id="ingredients-heading" className="text-3xl font-semibold">
               Ingredients
             </h2>
             <ul className="mt-4 divide-y divide-line">
@@ -96,7 +91,7 @@ export default async function RecipePage({ params }) {
         </div>
 
         <section aria-labelledby="method-heading">
-          <h2 id="method-heading" className="text-2xl font-semibold">
+          <h2 id="method-heading" className="text-3xl font-semibold">
             Method
           </h2>
           <ol className="mt-5 max-w-prose space-y-6">
@@ -104,7 +99,7 @@ export default async function RecipePage({ params }) {
               <li key={i} className="flex gap-4">
                 <span
                   aria-hidden="true"
-                  className="w-6 shrink-0 font-serif text-2xl leading-none text-terracotta"
+                  className="w-7 shrink-0 font-serif text-3xl leading-none text-terracotta"
                 >
                   {i + 1}
                 </span>
@@ -129,6 +124,6 @@ export default async function RecipePage({ params }) {
           </div>
         </section>
       </div>
-    </article>
+    </Page>
   );
 }
