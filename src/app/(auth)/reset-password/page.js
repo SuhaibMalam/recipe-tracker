@@ -30,7 +30,7 @@ function ResetPasswordForm() {
   if (!token || searchParams.get("error")) {
     return (
       <>
-        <h1 className="text-3xl font-semibold text-ink">This link has expired</h1>
+        <h1 className="text-4xl font-semibold text-ink">This link has expired</h1>
         <p className="mt-2 text-sm text-ink-muted">
           Reset links work once, for one hour. Ask for a new one and use the latest email.
         </p>
@@ -44,7 +44,7 @@ function ResetPasswordForm() {
   if (status.tone === "done") {
     return (
       <>
-        <h1 className="text-3xl font-semibold text-ink">Password changed</h1>
+        <h1 className="text-4xl font-semibold text-ink">Password changed</h1>
         <p className="mt-2 text-sm text-ink-muted">
           You&apos;ve been signed out everywhere. Sign in with your new password.
         </p>
@@ -76,7 +76,7 @@ function ResetPasswordForm() {
 
   return (
     <>
-      <h1 className="text-3xl font-semibold text-ink">Choose a new password</h1>
+      <h1 className="text-4xl font-semibold text-ink">Choose a new password</h1>
       <p className="mt-2 text-sm text-ink-muted">You&apos;ll use it to sign in from now on.</p>
 
       <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-5">
@@ -93,7 +93,11 @@ function ResetPasswordForm() {
           hint="At least 8 characters."
           autoFocus
         />
-        <Button type="submit" disabled={status.tone === "pending"} className="mt-1 w-full">
+        <Button
+          type="submit"
+          disabled={status.tone === "pending"}
+          className="mt-1 w-full py-3 text-base"
+        >
           {status.tone === "pending" ? "Saving…" : "Save new password"}
         </Button>
       </form>

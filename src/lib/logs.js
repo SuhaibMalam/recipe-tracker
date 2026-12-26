@@ -1,6 +1,7 @@
 import "server-only";
 import { prisma } from "@/lib/prisma";
 import { dayToDate } from "@/lib/day";
+import { coverSelect } from "@/lib/recipes";
 
 const round1 = (n) => Math.round(n * 10) / 10;
 
@@ -47,7 +48,7 @@ export async function mostLoggedRecipes(userId, { from, take }) {
 
   const recipes = await prisma.recipe.findMany({
     where: { userId, id: { in: counts.map((c) => c.recipeId) } },
-    select: { id: true, title: true, calories: true },
+    select: { id: true, title: true, calories: true, ...coverSelect },
   });
   const byId = new Map(recipes.map((r) => [r.id, r]));
   return counts

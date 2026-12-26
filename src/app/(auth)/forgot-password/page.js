@@ -36,7 +36,7 @@ export default function ForgotPasswordPage() {
 
   return (
     <>
-      <h1 className="text-3xl font-semibold text-ink">Forgot your password?</h1>
+      <h1 className="text-4xl font-semibold text-ink">Forgot your password?</h1>
       <p className="mt-2 text-sm text-ink-muted">
         Enter your email and we&apos;ll send you a link to choose a new one.
       </p>
@@ -55,7 +55,11 @@ export default function ForgotPasswordPage() {
           required
         />
 
-        <Button type="submit" disabled={status.tone === "pending"} className="mt-1 w-full">
+        <Button
+          type="submit"
+          disabled={status.tone === "pending"}
+          className="mt-1 w-full py-3 text-base"
+        >
           {status.tone === "pending" ? "Sending…" : "Send reset link"}
         </Button>
       </form>

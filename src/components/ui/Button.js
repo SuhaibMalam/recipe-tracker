@@ -3,6 +3,9 @@ const base =
 
 const variants = {
   primary: "bg-terracotta-deep text-cream hover:bg-terracotta-dark",
+  // For colour fields, where terracotta would clash.
+  ink: "bg-ink text-cream hover:bg-ink/85",
+  outline: "border border-ink/40 text-ink hover:border-ink hover:bg-ink/5",
   secondary: "border border-line bg-paper text-ink hover:border-ink-muted/40 hover:bg-cream-dark",
   ghost: "text-ink-muted hover:bg-cream-dark hover:text-ink",
   danger:

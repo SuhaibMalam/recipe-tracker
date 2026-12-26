@@ -83,7 +83,7 @@ Every endpoint in this table returns `401` without a session. `/api/auth/*` and 
 
 **Security basics.** Rate-limited sign-in/sign-up (counters stored in Postgres, so the limit holds across multiple instances), a same-origin check on the post-login `?next=` redirect (rejects `//evil.com` and `/\evil.com`), baseline security headers, and no raw error messages sent to the client.
 
-**Visual identity.** A warm "recipe card" look — cream paper, deep-brown ink, terracotta accents, Fraunces for headings and Inter for text — chosen to feel like a kitchen notebook rather than a SaaS template. Colours are Tailwind v4 theme tokens; button text colours were picked to clear WCAG AA contrast. Lighthouse: 100 accessibility, 100 best practices.
+**Visual identity.** A warm "recipe card" look — cream paper, deep-brown ink, terracotta accents and large fields of produce colour, with Fraunces for headings and Inter for text. Recipes have no photos, so each one gets a cover drawn from its title and ingredients (`src/lib/cover.js`). Colours are Tailwind v4 theme tokens; button text colours were picked to clear WCAG AA contrast. Lighthouse: 100 accessibility, 100 best practices.
 
 ### Known limits (and what I'd do next)
 

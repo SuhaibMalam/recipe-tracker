@@ -8,6 +8,7 @@ import { addDays, dateToDay } from "@/lib/day";
 import { formatNumber, plural } from "@/lib/format";
 import { buttonClasses } from "@/components/ui/Button";
 import EmptyState from "@/components/ui/EmptyState";
+import RecipeCover from "@/components/recipes/RecipeCover";
 import TodaySummary from "@/components/dashboard/TodaySummary";
 import CalorieChart from "@/components/dashboard/CalorieChart";
 
@@ -15,23 +16,23 @@ export const metadata = { title: "Overview" };
 
 const ZERO = { calories: 0, protein: 0, carbs: 0, fat: 0 };
 
-function RecipeList({ title, items, empty, meta }) {
+function RecipeShelf({ title, items, empty, meta }) {
   return (
-    <section aria-label={title} className="card p-5 sm:p-6">
-      <h2 className="text-lg font-semibold">{title}</h2>
+    <section aria-label={title}>
+      <h2 className="text-2xl font-semibold">{title}</h2>
       {items.length === 0 ? (
-        <p className="mt-3 text-sm text-ink-muted">{empty}</p>
+        <p className="mt-3 text-ink-muted">{empty}</p>
       ) : (
-        <ul className="mt-3 divide-y divide-line">
+        <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4">
           {items.map((r) => (
-            <li key={r.id} className="flex items-baseline justify-between gap-4 py-2.5">
-              <Link
-                href={`/recipes/${r.id}`}
-                className="truncate font-medium hover:text-terracotta-dark hover:underline"
-              >
-                {r.title}
+            <li key={r.id} className="min-w-0">
+              <Link href={`/recipes/${r.id}`} className="group block">
+                <RecipeCover recipe={r} className="aspect-video rounded-xl" />
+                <span className="mt-3 block leading-snug font-medium wrap-break-word hyphens-auto group-hover:text-terracotta-dark group-hover:underline">
+                  {r.title}
+                </span>
+                <span className="text-sm text-ink-muted">{meta(r)}</span>
               </Link>
-              <span className="shrink-0 text-sm text-ink-muted">{meta(r)}</span>
             </li>
           ))}
         </ul>
@@ -64,7 +65,7 @@ export default async function DashboardPage() {
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold">Hi, {firstName}.</h1>
+          <h1 className="text-4xl font-semibold sm:text-5xl">Hi, {firstName}.</h1>
           <p className="mt-2 text-ink-muted">Here&apos;s what&apos;s cooking.</p>
         </div>
         <div className="flex gap-2">
@@ -92,25 +93,27 @@ export default async function DashboardPage() {
           </EmptyState>
         </div>
       ) : (
-        <div className="mt-8 grid gap-6">
-          <div className="grid gap-6 lg:grid-cols-[20rem_1fr]">
-            <TodaySummary totals={byDay.get(today) ?? ZERO} goal={calorieGoal} />
+        <div className="mt-8 grid gap-12">
+          <div className="grid gap-6 lg:grid-cols-[22rem_1fr]">
+            <TodaySummary
+              totals={byDay.get(today) ?? ZERO}
+              hasLogs={byDay.has(today)}
+              goal={calorieGoal}
+            />
             <CalorieChart days={days} goal={calorieGoal} today={today} />
           </div>
-          <div className="grid gap-6 md:grid-cols-2">
-            <RecipeList
-              title="Your regulars"
-              items={regulars}
-              empty="Recipes you log most over the past month will show up here."
-              meta={(r) => `logged ${plural(r.timesLogged, "time")}`}
-            />
-            <RecipeList
-              title="Recently added"
-              items={recent}
-              empty="Nothing yet."
-              meta={(r) => (r.calories !== null ? `${formatNumber(r.calories)} kcal` : "")}
-            />
-          </div>
+          <RecipeShelf
+            title="Your regulars"
+            items={regulars}
+            empty="Recipes you log most over the past month will show up here."
+            meta={(r) => `Logged ${plural(r.timesLogged, "time")}`}
+          />
+          <RecipeShelf
+            title="Recently added"
+            items={recent}
+            empty="Nothing yet."
+            meta={(r) => (r.calories !== null ? `${formatNumber(r.calories)} kcal` : "")}
+          />
         </div>
       )}
     </>

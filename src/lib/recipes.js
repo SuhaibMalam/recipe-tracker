@@ -13,7 +13,16 @@ const detailInclude = {
   },
 };
 
+// Ingredient names, in order, for drawing a recipe's cover (src/lib/cover.js).
+export const coverSelect = {
+  recipeIngredients: {
+    orderBy: { displayOrder: "asc" },
+    select: { ingredient: { select: { name: true } } },
+  },
+};
+
 const summarySelect = {
+  ...coverSelect,
   id: true,
   title: true,
   description: true,

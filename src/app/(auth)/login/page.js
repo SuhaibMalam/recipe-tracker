@@ -22,7 +22,12 @@ function LoginForm() {
   const searchParams = useSearchParams();
   const next = safeRedirectPath(searchParams.get("next"));
   const [form, setForm] = useState({ email: "", password: "" });
-  const [error, setError] = useState("");
+  // /api/demo sends visitors back here when the demo account can't be opened.
+  const [error, setError] = useState(
+    searchParams.get("demo") === "unavailable"
+      ? "The demo isn't available right now. You can still create an account."
+      : "",
+  );
   const [loading, setLoading] = useState(false);
 
   function handleChange(e) {
@@ -55,7 +60,7 @@ function LoginForm() {
 
   return (
     <>
-      <h1 className="text-3xl font-semibold text-ink">Sign in</h1>
+      <h1 className="text-4xl font-semibold text-ink">Sign in</h1>
       <p className="mt-2 text-sm text-ink-muted">Pick up where you left off in the kitchen.</p>
 
       <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-5">
@@ -86,7 +91,7 @@ function LoginForm() {
           Forgot password?
         </Link>
 
-        <Button type="submit" disabled={loading} className="mt-1 w-full">
+        <Button type="submit" disabled={loading} className="mt-1 w-full py-3 text-base">
           {loading ? "Signing in…" : "Sign in"}
         </Button>
       </form>

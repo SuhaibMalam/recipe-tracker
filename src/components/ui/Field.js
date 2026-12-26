@@ -1,7 +1,7 @@
 import PasswordInput from "@/components/ui/PasswordInput";
 
 export const inputClasses =
-  "w-full rounded-lg border border-line bg-paper px-3 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 transition-colors focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/25 aria-[invalid=true]:border-terracotta-deep";
+  "w-full rounded-lg border border-line bg-paper px-3 py-2.5 text-base text-ink placeholder:text-ink-muted/60 transition-colors focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/25 aria-[invalid=true]:border-terracotta-deep";
 
 export default function Field({
   label,
