@@ -11,7 +11,8 @@
 ### Fixed
 
 - Signing out did nothing on preview deployments: the browser sent the request to `http://localhost:3000` because those builds have no `NEXT_PUBLIC_APP_URL`. Sign-in, sign-out and the other account requests now go to the site the page is on.
-- Signing in or up with no connection now shows a message instead of leaving the button stuck.
+- Signing in or up with no connection now shows a message instead of leaving the button stuck, and a server fault is no longer described as a connection problem.
+- A failed sign-out says so and stays on the page, instead of showing the sign-in page while the session is still active.
 - Screen readers get one main landmark on the sign-in and "not found" pages.
 
 ## Unreleased: 2026-12-18 (redesign)

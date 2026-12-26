@@ -10,7 +10,13 @@ const authClient = createAuthClient({
   },
 });
 
-export const UNREACHABLE = "Couldn't reach the server. Check your connection and try again.";
+// What to tell the user when the request never got a real answer; null for any other error.
+export function serverErrorMessage(error) {
+  if (error.code === "UNREACHABLE") {
+    return "Couldn't reach the server. Check your connection and try again.";
+  }
+  return error.status >= 500 ? "Something went wrong on our side. Try again in a moment." : null;
+}
 
 export const {
   signIn,
